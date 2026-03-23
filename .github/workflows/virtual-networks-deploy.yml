@@ -22,7 +22,7 @@ on:
         description: 'The version/tag of the component'
         required: true
         type: string
-
+      
 permissions:
   id-token: write # REQUIRED for OIDC
   contents: read  # REQUIRED to fetch code
@@ -34,6 +34,11 @@ jobs:
     uses: stuarts-dev/pipeline-templates/.github/workflows/terraform-apply.yml@main
     with:
       cloud: 'az'
+      credentials: |
+        ARM_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }}
+        ARM_TENANT_ID=${{ vars.AZURE_TENANT_ID }}
+        ARM_SUBSCRIPTION_ID=${{ vars.AZURE_SUBSCRIPTION_ID }}
+        ARM_USE_OIDC=true
       project: ${{ inputs.project }}
       environment: ${{ inputs.environment }}
       component: 'virtual-network' # Hardcoded! This pipeline can ONLY deploy VNets.
