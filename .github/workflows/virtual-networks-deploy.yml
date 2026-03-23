@@ -31,7 +31,7 @@ jobs:
   call-terraform-template:
     # This syntax points to the template file. 
     # Format: {owner}/{repo}/{path}@{ref}
-    uses: stuarts-dev/pipeline-templates/.github/workflows/terraform/apply.yml@main
+    uses: stuarts-dev/pipeline-templates/.github/workflows/terraform-apply.yml@main
     with:
       component_name: 'virtual-network' # Hardcoded! This pipeline can ONLY deploy VNets.
       component_version: ${{ inputs.version }}
