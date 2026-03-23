@@ -33,8 +33,9 @@ jobs:
     # Format: {owner}/{repo}/{path}@{ref}
     uses: stuarts-dev/pipeline-templates/.github/workflows/terraform-apply.yml@main
     with:
-      component_name: 'virtual-network' # Hardcoded! This pipeline can ONLY deploy VNets.
-      component_version: ${{ inputs.version }}
+      cloud: 'az'
       project: ${{ inputs.project }}
       environment: ${{ inputs.environment }}
+      component: 'virtual-network' # Hardcoded! This pipeline can ONLY deploy VNets.
+      version: ${{ inputs.version }}
     secrets: inherit # Automatically passes your OIDC/GitHub secrets down to the template
