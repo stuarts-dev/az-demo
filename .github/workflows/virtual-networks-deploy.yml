@@ -1,0 +1,40 @@
+name: 'Deploy Virtual Networks'
+
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: 'The name of the GitHub Account'
+        required: false
+        type: string
+        default: 'stuarts-dev'
+      project:
+        description: 'Project directory name'
+        required: true
+        type: string
+        default: 'az-demo'
+      environment:
+        description: 'Environment directory name'
+        required: true
+        type: string
+        default: 'development'
+      version:
+        description: 'The version/tag of the component'
+        required: true
+        type: string
+
+permissions:
+  id-token: write # REQUIRED for OIDC
+  contents: read  # REQUIRED to fetch code
+
+jobs:
+  call-terraform-template:
+    # This syntax points to the template file. 
+    # Format: {owner}/{repo}/{path}@{ref}
+    uses: stuarts-dev/pipeline-templates/.github/workflows/terraform-apply-template.yml@main
+    with:
+      component_name: 'virtual-network' # Hardcoded! This pipeline can ONLY deploy VNets.
+      component_version: ${{ inputs.version }}
+      project: ${{ inputs.project }}
+      environment: ${{ inputs.environment }}
+    secrets: inherit # Automatically passes your OIDC/GitHub secrets down to the template
